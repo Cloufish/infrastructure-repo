@@ -1,0 +1,16 @@
+---
+- hosts: swarm_managers
+  tags: traefik-swarm
+  tasks:
+    - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yaml"
+    - ansible.builtin.include_vars: "{{ playbook_dir }}/secrets.yaml"
+    - ansible.builtin.import_role:
+        name: traefik-swarm
+
+- hosts: swarm_managers
+  tags: portainer-swarm
+  tasks:
+    - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yaml"
+    - ansible.builtin.include_vars: "{{ playbook_dir }}/secrets.yaml"
+    - ansible.builtin.import_role:
+        name: portainer-swarm

@@ -1,0 +1,502 @@
+---
+app_swarm_domain_name: swarm.cloufish.xyz
+app_k8s_domain_name: k8s.cloufish.xyz
+app_default_port: 80
+filesystem_driver: local
+default_timezone: Europe/Warsaw
+docker-volumes-smb: /media/Containers/docker-volumes
+
+gluster_volume_name: gfs
+gluster_volume_path: /glusterfs/bricks
+gluster_mount_path: /home/{{ansible_user}}/
+
+portainer_target_port: 9000
+portainer_tunnel_port: 8000
+portainer_gfs_subdir: portainer
+portainer_network_name: portainer-swarm_agent_network
+portainer_volume_name: portainer-swarm_data
+portainer_app_name: portainer
+portainer_agent_app_image: portainer/agent:2.27.6
+portainer_app_image: portainer/portainer-ce:2.27.6
+
+traefik_listen_port: 80
+traefik_secure_listen_port: 443
+traefik_target_port: 8080
+traefik_network_name: web
+traefik_secure_network_name: websecure
+traefik_app_name: traefik
+traefik_app_image: traefik:v3.4.1
+traefik_admin_user: cloufish
+
+
+# Zabbix
+zabbix_app_name: zabbix
+zabbix_network_name: zabbix
+
+zabbix_database_app_name: zabbix-postgres
+zabbix_database_volume_name: zabbix-postgres
+zabbix_postgres_backups_volume_name: zabbix-postgres-backups
+zabbix_database_app_image: postgres:14
+
+zabbix_proxy_sqlite3_name: zabbix-proxy-sqlite3
+zabbix_proxy_sqlite3_image: zabbix/zabbix-proxy-sqlite3:alpine-6.4-latest
+
+zabbix_server_app_name: zabbix-server
+zabbix_server_app_image: zabbix/zabbix-server-mysql:alpine-6.4-latest
+zabbix_target_port_server: 10051
+
+zabbix_frontend_app_name: zabbix-frontend
+zabbix_frontend_app_image: zabbix/zabbix-web-nginx-pgsql:ubuntu-6.2.0
+zabbix_frontend_target_port: 8080
+
+zabbix_agent_app_name: zabbix-agent
+zabbix_agent_app_image: zabbix/zabbix-agent2:6.2.0-ubuntu
+zabbix_target_port_agent: 10050
+
+# TODO: Implement CrowdSec
+crowdsec_app_name: crowdsec
+crowdsec_network_name: crowdsec
+crowdsec_target_port: 8080
+crowdsec_volume_name: crowdsec-volume
+crowdsec_app_image: crowdsecurity/crowdsec:v1.0.8
+
+# code-server
+code_app_name: code
+code_network_name: code
+code_volume_name: code
+code_target_port: 8443
+code_app_image: lscr.io/linuxserver/code-server:4.89.1
+
+dev_shared_volume_name: dev-share
+
+# gittea
+
+gitea_app_name: gitea
+gitea_network_name: gitea
+gitea_target_port: 3000
+gitea_data_volume_name: gitea-volume-data
+gitea_config_volume_name: gitea-volume-config
+gitea_app_image: gitea/gitea:latest-rootless
+
+# anki-server
+anki_server_app_name: anki-server
+anki_server_network_name: anki-server
+anki_server_target_port: 4444
+anki_server_volume_name: anki-server-volume
+anki_server_app_image: johngong/anki-sync-server:25.02.6 # TODO: Update this to newer version and get it working
+#anki_server_app_image: zweizs/anki-sync-server:latest # TODO: Update this to newer version and get it working
+# devdocs
+
+devdocs_app_name: devdocs
+devdocs_network_name: devdocs
+devdocs_target_port: 9292
+devdocs_volume_docs_name: devdocs-volume-docs
+devdocs_volume_assets_name: devdocs-volume-assets
+devdocs_app_image: gsmlg/devdocs:2025-05-04
+# duplicati
+
+duplicati_app_name: duplicati
+duplicati_network_name: duplicati
+duplicati_target_port: 8200
+duplicati_data_volume_name: duplicati-data-volume
+duplicati_app_image: linuxserver/duplicati
+
+# libre-translate
+
+libre_translate_app_name: libre-translate
+libre_translate_network_name: libre-translate
+libre_translate_target_port: 5000
+libre_translate_volume_name: libre-translate-volume
+libre_translate_app_image: ghcr.io/t-lo/libretranslate:v1.3.11-models
+
+
+sammwise_app_name: sammwise
+sammwise_network_name: sammwise
+sammwise_target_port: 3000
+sammwise_volume_name: sammwise-volume
+sammwise_app_image: stephenmorgan/owasp-sammwise@sha256:420b8cd53e46c6a391f1ceff09c2fb8686591224bc11306564e46e0a7ad05f53
+
+dsomm_app_name: dsomm
+dsomm_network_name: dsomm
+dsomm_target_port: 8080
+dsomm_volume_name: dsomm-volume
+dsomm_app_image: wurstbrot/dsomm:3.10.0
+
+composerize_app_name: composerize
+composerize_network_name: composerize
+composerize_target_port: 8080
+composerize_volume_name: composerize-volume
+composerize_app_image: icedream/composerize
+
+kuma_app_name: kuma
+kuma_network_name: kuma
+kuma_target_port: 3001
+kuma_volume_name: kuma-volume
+kuma_app_image: louislam/uptime-kuma:1.23.13
+
+jellyfin_app_name: jellyfin
+jellyfin_network_name: jellyfin
+jellyfin_target_port: 8096
+jellyfin_volume_name: jellyfin-volume
+jellyfin_app_image: linuxserver/jellyfin:10.10.7
+
+vaultwarden_app_name: vaultwarden
+vaultwarden_network_name: vaultwarden
+vaultwarden_target_port: 80
+vaultwarden_volume_name: vaultwarden-volume
+vaultwarden_app_image: vaultwarden/server:1.34.1
+
+nextcloud_app_name: nextcloud
+nextcloud_network_name: nextcloud
+nextcloud_target_port: 8443
+nextcloud_volume_name: nextcloud-volume
+nextcloud_app_image: nextcloud/all-in-one:latest
+
+
+rust_book_app_name: rust-book
+rust_book_git_repo: https://github.com/rust-lang/book.git
+rust_book_network_name: rust-book
+rust_book_target_port: 3000
+
+rust_async_app_name: rust-async
+rust_async_git_repo: https://github.com/rust-lang/async-book.git
+rust_async_network_name: rust-async
+rust_async_target_port: 3000
+
+rust_discovery_app_name: rust-discovery
+rust_discovery_git_repo: https://github.com/rust-embedded/discovery.git
+rust_discovery_network_name: rust-discovery
+rust_discovery_target_port: 3000
+
+rust_embedded_app_name: rust-embedded
+rust_embedded_git_repo: https://github.com/rust-embedded/book.git
+rust_embedded_network_name: rust-embedded
+rust_embedded_target_port: 3000
+
+rust_esp_app_name: rust-esp
+rust_esp_git_repo: https://github.com/esp-rs/book.git
+rust_esp_network_name: rust-esp
+rust_esp_target_port: 3000
+
+rust_example_app_name: rust-example
+rust_example_git_repo: https://github.com/rust-lang/rust-by-example.git
+rust_example_network_name: rust-example
+rust_example_target_port: 3000
+
+rust_nomicon_app_name: rust-nomicon
+rust_nomicon_git_repo: https://github.com/rust-lang/nomicon.git
+rust_nomicon_network_name: rust-nomicon
+rust_nomicon_target_port: 3000
+
+rust_os_app_name: rust-os
+rust_os_git_repo: https://github.com/phil-opp/blog_os
+rust_os_network_name: rust-os
+rust_os_target_port: 1111
+
+portainer_docs_app_name: portainer-swarm-docs
+portainer_docs_git_repo:
+portainer_docs_network_name: portainer-swarm-docs
+portainer_docs_target_port: 3000
+
+syncthing_app_name: syncthing
+syncthing_network_name: syncthing
+syncthing_target_port: 8384
+syncthing_volume_name: syncthing-volume
+syncthing_app_image: lscr.io/linuxserver/syncthing:1.29.7
+
+kiwix_app_name: kiwix
+kiwix_network_name: kiwix
+kiwix_target_port: 8080
+kiwix_volume_name: kiwix-volume
+kiwix_app_image: ghcr.io/kiwix/kiwix-serve:3.7.0
+
+searxng_app_name: searxng
+searxng_network_name: searxng
+searxng_target_port: 8080
+searxng_volume_name: searxng-volume
+searxng_app_image: searxng/searxng:2025.5.21-156d1eb
+
+truenas_docs_app_name: truenas-docs
+truenas_docs_git_repo: https://gitea{{app_swarm_domain_name}}/Cloufish/truenas-docs.git
+truenas_docs_network_name: truenas-docs
+truenas_docs_target_port: 1313
+truenas_docs_app_image: jakejarvis/hugo-extended:latest
+
+gitea_docs_app_name: gitea-docs
+gitea_docs_git_repo: https://gitea.com/gitea/gitea-docusaurus
+gitea_docs_network_name: gitea-docs
+gitea_docs_target_port: 3000
+gitea_docs_app_image: node:lts
+
+k8s_docs_app_name: k8s-docs
+k8s_docs_git_repo: https://github.com/kubernetes/website.git
+k8s_docs_network_name: k8s-docs
+k8s_docs_target_port: 80
+k8s_docs_app_image: nginx:latest
+
+traefik_docs_app_name: traefik-docs
+traefik_docs_git_repo: https://github.com/traefik/traefik.git
+traefik_docs_network_name: traefik-docs
+traefik_docs_target_port: 80
+traefik_docs_app_image: nginx:latest
+
+gitea_runner_app_name: gitea-runner
+gitea_runner_git_repo: https://github.com/kubernetes/website.git
+gitea_runner_network_name: gitea-runner
+gitea_runner_target_port: 1314
+gitea_runner_app_image: gitea/act_runner:0.2.11
+
+podgrab_de_app_name: podgrab-de
+podgrab_de_network_name: podgrab-de
+podgrab_de_target_port: 8080
+podgrab_de_volume_name: podgrab-de-volume
+podgrab_de_app_image: akhilrex/podgrab:1.0.0
+
+podgrab_ita_app_name: podgrab-ita
+podgrab_ita_network_name: podgrab-ita
+podgrab_ita_target_port: 8080
+podgrab_ita_volume_name: podgrab-ita-volume
+podgrab_ita_app_image: akhilrex/podgrab:1.0.0
+
+podgrab_fre_app_name: podgrab-fre
+podgrab_fre_network_name: podgrab-fre
+podgrab_fre_target_port: 8080
+podgrab_fre_volume_name: podgrab-fre-volume
+podgrab_fre_app_image: akhilrex/podgrab:1.0.0
+
+audiobookshelf_app_name: audiobookshelf
+audiobookshelf_network_name: audiobookshelf
+audiobookshelf_target_port: 80
+audiobookshelf_volume_name: audiobookshelf-volume
+audiobookshelf_volume_metadata_name: audiobookshelf-metadata-volume
+audiobookshelf_app_image: ghcr.io/advplyr/audiobookshelf:2.24.0
+
+languagetool_app_name: languagetool
+languagetool_network_name: languagetool
+languagetool_target_port: 8010
+languagetool_volume_name: languagetool-volume
+languagetool_app_image: erikvl87/languagetool:6.6
+
+qbittorrent_app_name: qbittorrent
+qbittorrent_network_name: qbittorrent
+qbittorrent_target_port: 8080
+qbittorrent_volume_name: qbittorrent-volume
+qbittorrent_app_image: qbittorrentofficial/qbittorrent-nox:5.1.0-1
+
+whatsupdocker_app_name: whatsupdocker
+whatsupdocker_network_name: whatsupdocker
+whatsupdocker_target_port: 3000
+whatsupdocker_app_image: getwud/wud:8.0.1
+
+fireflyiii_app_name: fireflyiii
+fireflyiii_network_name: fireflyiii
+fireflyiii_target_port: 8080
+fireflyiii_volume_name: fireflyiii-volume
+fireflyiii_app_image: fireflyiii/core:latest
+
+fireflyiii_volume_db_name: fireflyiii-volume-db
+fireflyiii_app_db_name: fireflyiii-db
+
+fireflyiii_importer_app_name: fireflyiii-importer
+fireflyiii_importer_target_port: 8080
+fireflyiii_importer_app_image: fireflyiii/data-importer:latest
+fireflyiii_importer_network_name: fireflyiii-importer
+
+# CHATGPT
+chatgpt_app_name: chatgpt
+chatgpt_network_name: chatgpt
+chatgpt_target_port: 3000
+chatgpt_volume_name: chatgpt-volume
+#chatgpt_app_image: yidadaa/chatgpt-next-web:v2.12.2
+chatgpt_app_image: yidadaa/chatgpt-next-web:v2.16.0
+
+photoprism_app_name: photoprism
+photoprism_network_name: photoprism
+photoprism_target_port: 2342
+photoprism_volume_name: photoprism-volume
+photoprism_app_image: photoprism/photoprism:250426
+
+dashy_app_name: dashy
+dashy_network_name: dashy
+dashy_target_port: 8080
+dashy_volume_name: dashy-volume
+dashy_app_image: lissy93/dashy:3.1.0
+
+tandoor_app_name: tandoor
+tandoor_network_name: tandoor
+tandoor_target_port: 8080
+tandoor_volume_name: tandoor-volume
+tandoor_app_image: vabene1111/recipes:1.5.15 # Rollback because I cannot add ingredients
+
+tandoor_db_app_name: tandoor_db
+tandoor_db_app_image: postgres:16-alpine
+
+tandoor_nginx_app_image: nginx:mainline-alpine
+
+fireflypico_app_name: fireflypico
+fireflypico_network_name: fireflypico
+fireflypico_target_port: 80
+fireflypico_volume_name: fireflypico-volume
+fireflypico_app_image: cioraneanu/firefly-pico:1.0.3
+
+fireflypico_db_app_name: fireflypico_db
+fireflypico_db_app_image: postgres:sha256:7bf15a21
+
+sablier_app_name: sablier
+sablier_app_image: acouvreur/sablier:1.6.1
+sablier_network_name: sablier
+sablier_target_port: 10000
+sablier_volume_name: sablier-volume
+
+prometheus_docs_app_name: prometheus-docs
+prometheus_docs_git_repo: https://github.com/prometheus/docs
+prometheus_docs_nginx_app_image: nginx:mainline-alpine
+prometheus_docs_network_name: prometheus-docs
+prometheus_docs_target_port: 8080
+
+prometheus_app_name: prometheus
+prometheus_app_image: prom/prometheus:v3.4.0
+prometheus_target_port: 9090
+prometheus_volume_name: prometheus-volume
+
+alertmanager_app_name: alertmanager
+alertmanager_app_image: quay.io/prometheus/alertmanager
+alertmanager_target_port: 9093
+
+blackbox_app_name: blackbox
+blackbox_app_image: quay.io/prometheus/blackbox-exporter
+blackbox_target_port: 9115
+
+karma_app_name: karma
+karma_app_image: ghcr.io/prymitive/karma:v0.121
+karma_target_port: 8080
+
+grafana_app_name: grafana
+grafana_app_image: grafana/grafana:12.0.0 
+grafana_target_port: 3000
+grafana_volume_name: grafana-volume
+
+cadvisor_app_name: cadvisor
+cadvisor_app_image: gcr.io/cadvisor/cadvisor:v0.49.1
+
+node_exporter_app_name: node-exporter
+node_exporter_app_image: quay.io/prometheus/node-exporter:v1.8.0
+
+monitoring_network_name: grapl
+
+loki_app_name: loki
+loki_app_image: grafana/loki:3.4
+loki_target_port: 3100
+loki_volume_name: loki-volume
+loki_url: https://loki.swarm.cloufish.xyz/loki/api/v1/push
+
+alloy_app_name: alloy
+alloy_app_image: grafana/alloy:latest
+alloy_target_port: 12345
+
+graphite_app_name: graphite
+graphite_app_image: prom/graphite-exporter:v0.16.0
+graphite_target_port: 9108
+
+navidrome_app_name: navidrome
+navidrome_app_image: deluan/navidrome:latest
+navidrome_target_port: 4533
+navidrome_volume_name: navidrome-volume
+navidrome_network_name: navidrome
+
+karaoke_eternal_app_name: karaoke-eternal
+karaoke_eternal_app_image: radrootllc/karaoke-eternal:latest
+karaoke_eternal_target_port: 8080
+karaoke_eternal_volume_name: karaoke-eternal-volume
+karaoke_eternal_network_name: karaoke-eternal
+
+cloudflared_app_name: cloudflared
+cloudflared_app_image: cloudflare/cloudflared:2025.7.0
+cloudflared_eternal_target_port: 8080
+cloudflared_network_name: cloudflared
+
+radarr_app_name: radarr
+radarr_app_image: lscr.io/linuxserver/radarr:latest
+radarr_target_port: 7878
+radarr_volume_name: radarr-volume
+radarr_network_name: radarr
+
+bazarr_app_name: bazarr
+bazarr_app_image: lscr.io/linuxserver/bazarr:latest
+bazarr_target_port: 6767
+bazarr_volume_name: bazarr-volume
+bazarr_network_name: bazarr
+
+sonarr_app_name: sonarr
+sonarr_app_image: lscr.io/linuxserver/sonarr:latest
+sonarr_target_port: 8989
+sonarr_volume_name: sonarr-volume
+sonarr_network_name: sonarr
+
+lidarr_app_name: lidarr
+lidarr_app_image: lscr.io/linuxserver/lidarr:2.12.4
+lidarr_target_port: 8686
+lidarr_volume_name: lidarr-volume
+lidarr_network_name: lidarr
+
+jellyseerr_app_name: jellyseerr
+jellyseerr_app_image: fallenbagel/jellyseerr:2.5.2
+jellyseerr_target_port: 5055
+jellyseerr_volume_name: jellyseerr-volume
+jellyseerr_network_name: jellyseerr
+
+prowlarr_app_name: prowlarr
+prowlarr_app_image: lscr.io/linuxserver/prowlarr:latest
+prowlarr_target_port: 9696
+prowlarr_volume_name: prowlarr-volume
+prowlarr_network_name: prowlarr
+
+tdarr_app_name: tdarr
+tdarr_app_image: lscr.io/linuxserver/prowlarr:latest
+tdarr_target_port: 8265
+tdarr_volume_name: tdarr-volume
+tdarr_network_name: tdarr
+
+internet_vpn_network_name: internet_vpn
+arr_network_name: arr
+gluetun_volume_name: gluetun-volume
+gluetun_app_image: qmcgaw/gluetun:v3.40
+
+vpn_launcher_app_image: ghcr.io/lhns/vpn-gateway:0.2.2
+gluetun_launcher_app_image: ixdotai/swarm-launcher:v0.20.4
+
+lidify_app_name: lidify
+lidify_app_image: thewicklowwolf/lidify:latest
+lidify_target_port: 5000
+lidify_volume_name: lidify-volume
+lidify_network_name: lidify
+
+flaresolverr_app_name: flaresolverr
+flaresolverr_app_image: ghcr.io/flaresolverr/flaresolverr:latest
+flaresolverr_target_port: 8191
+flaresolverr_volume_name: flaresolverr-volume
+flaresolverr_network_name: flaresolverr
+
+beets_app_name: beets
+beets_app_image: lscr.io/linuxserver/beets:latest
+beets_target_port: 8337
+beets_volume_name: beets-volume
+beets_network_name: beets
+
+recyclarr_app_name: recyclarr
+recyclarr_app_image: ghcr.io/recyclarr/recyclarr
+recyclarr_target_port: 8191
+recyclarr_volume_name: recyclarr-volume
+recyclarr_network_name: recyclarr
+
+umlautadaptarr_app_name: umlautadaptarr
+umlautadaptarr_app_image: pcjones/umlautadaptarr:latest
+umlautadaptarr_target_port: 5006
+umlautadaptarr_volume_name: umlautadaptarr-volume
+umlautadaptarr_network_name: umlautadaptarr
+
+unpackerr_app_name: unpackerr
+unpackerr_app_image: golift/unpackerr
+unpackerr_target_port: 5006
+unpackerr_volume_name: unpackerr-volume
+unpackerr_network_name: unpackerr

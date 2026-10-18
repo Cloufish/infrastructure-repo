@@ -1,0 +1,1 @@
+ansible-playbook -i inventory.ini -e secrets.yml --ask-vault-pass swarm_infrastructure_deploy.yaml -t traefik-swarm # Run inside ansible directory

@@ -1,24 +1,20 @@
 http:
- #region routers 
+#region routers
   routers:
-    proxmox:
+    homeassistant:
       entryPoints:
-        - "https"
-      rule: "Host(`proxmox.local.example.com`)"
-      middlewares:
-        - default-headers
-        - https-redirectscheme
-      tls: {}
-      service: proxmox
-    pihole:
-  
+        - websecure
+      rule: "Host(`homeassistant.{{app_swarm_domain_name}}`)"
+      tls:
+        certResolver: cloudflare
+      service: homeassistant
 #endregion
 #region services
   services:
-    proxmox:
+    homeassistant:
       loadBalancer:
         servers:
-          - url: "https://192.168.0.17:8006"
+          - url: "http://{{ansible_default_ipv4.address}}:8123"
         passHostHeader: true
 #endregion
   middlewares:

@@ -69,10 +69,10 @@
     dest: /home/{{ ansible_user }}/traefik/traefik-conf.yml
     mode: "0755"
 
-- name: Copy traefik-conf.yml
+- name: Copy external-services.yml
   ansible.builtin.template:
     src: "external-services.j2"
-    dest: /home/{{ ansible_user }}/traefik/external-services.yml
+    dest: /home/{{ ansible_user }}/traefik/configuration/external-services.yml
     mode: "0755"
 
 - name: Deploy stack from a compose file (on first swarm node)

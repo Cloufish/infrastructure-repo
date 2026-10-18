@@ -4,10 +4,17 @@ global:
 accessLog:
   filePath: /logs/access.log
   bufferingSize: 100
-  
-log: 
+  # Traefik never rotates the access log; logging every request filled the disk (11G)
+  filters:
+    statusCodes: ["400-599"]
+
+log:
   level: TRACE # Change it to DEBUG later
   filePath: /logs/traefik.log
+  maxSize: 100  # MB, then rotate
+  maxBackups: 14
+  maxAge: 30  # days
+  compress: true
 
 api:
   dashboard: true
@@ -33,7 +40,7 @@ providers:
     exposedByDefault: false
     network: web
   file:
-    directory: "/home/swarm/traefik/configuration"
+    directory: "/etc/traefik/configuration"
     watch: true
 
 certificatesResolvers:
@@ -49,4 +56,3 @@ certificatesResolvers:
         delayBeforeCheck: 600s # uncomment along with disablePropagationCheck if needed to ensure the TXT record is ready before verification is attempted 
         resolvers:
           - "192.168.1.1:53" # pfSense; direct outbound DNS to public resolvers is blocked on the LAN
-
