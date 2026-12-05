@@ -38,19 +38,7 @@
 - name: Check If mount point exists
   become: true
   file:
-    path: /media/Git
-    state: directory
-
-- name: Check If mount point exists
-  become: true
-  file:
     path: /media/Backup-TrueNAS
-    state: directory
-
-- name: Check If mount point exists
-  become: true
-  file:
-    path: /media/Kiwix
     state: directory
 
 - name: Check If mount point exists
@@ -74,19 +62,10 @@
 - name: Mount network Share
   become: true
   mount:
-    src: //truenas.home/Git/
-    path: /media/Git
-    fstype: cifs
-    opts: "vers=3,credentials=/etc/samba/servershare.conf,uid=1000,gid=1000"
-    state: mounted
-
-- name: Mount network Share
-  become: true
-  mount:
     src: //truenas.home/Backup-TrueNAS/
     path: /media/Backup-TrueNAS
     fstype: cifs
-    opts: "vers=3,credentials=/etc/samba/servershare.conf,uid=1000,gid=1000"
+    opts: "vers=3,credentials=/etc/samba/servershare.conf,rw,uid=1000,gid=1000,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=30"
     state: mounted
 
 - name: Mount network Share
@@ -95,16 +74,7 @@
     src: //truenas.home/Emby/
     path: /media/Emby
     fstype: cifs
-    opts: "vers=3,credentials=/etc/samba/servershare.conf,uid=1000,gid=1000"
-    state: mounted
-
-- name: Mount network Share
-  become: true
-  mount:
-    src: //truenas.home/Kiwix/
-    path: /media/Kiwix
-    fstype: cifs
-    opts: "vers=3,credentials=/etc/samba/servershare.conf,uid=1000,gid=1000"
+    opts: "vers=3,credentials=/etc/samba/servershare.conf,rw,uid=1000,gid=1000,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=30"
     state: mounted
 
 - name: Mount network Share
@@ -113,7 +83,7 @@
     src: //truenas.home/NextCloud/
     path: /media/NextCloud
     fstype: cifs
-    opts: "vers=3,credentials=/etc/samba/servershare.conf,uid=1000,gid=1000"
+    opts: "vers=3,credentials=/etc/samba/servershare.conf,rw,uid=1000,gid=1000,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=30"
     state: mounted
 
 - name: Mount network Share
@@ -122,7 +92,7 @@
     src: //truenas.home/Immersion/
     path: /media/Immersion
     fstype: cifs
-    opts: "vers=3,credentials=/etc/samba/servershare.conf,uid=1000,gid=1000"
+    opts: "vers=3,credentials=/etc/samba/servershare.conf,rw,uid=1000,gid=1000,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=30"
     state: mounted
 
 - name: Mount network Share
@@ -131,6 +101,6 @@
     src: //truenas.home/Containers/
     path: /media/Containers
     fstype: cifs
-    opts: "vers=3,credentials=/etc/samba/servershare.conf,uid=1000,gid=1000"
+    opts: "vers=3,credentials=/etc/samba/servershare.conf,rw,uid=1000,gid=1000,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=30"
     state: mounted
 ##########################################
