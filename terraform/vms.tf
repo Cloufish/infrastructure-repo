@@ -77,7 +77,7 @@ resource "proxmox_virtual_environment_vm" "linux" {
   }
 
   agent {
-    enabled = false
+    enabled = true
   }
 
   cpu {
@@ -154,7 +154,7 @@ resource "proxmox_virtual_environment_vm" "swarm_lite" {
   }
 
   agent {
-    enabled = false
+    enabled = true
   }
 
   cpu {

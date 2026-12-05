@@ -39,6 +39,25 @@
     state: started
   become: true
 
+- name: Install QEMU guest agent
+  ansible.builtin.apt:
+    name: qemu-guest-agent
+    state: present
+  become: true
+
+- name: Check if Proxmox exposes the guest agent device
+  ansible.builtin.stat:
+    path: /dev/virtio-ports/org.qemu.guest_agent.0
+  register: qemu_agent_device
+
+# The unit is static (started by udev when the device appears), so it can't be "enabled"
+- name: Start QEMU guest agent
+  when: qemu_agent_device.stat.exists
+  ansible.builtin.systemd:
+    name: qemu-guest-agent
+    state: started
+  become: true
+
 - name: Add DNS to resolv.conf
   become: true
   ansible.builtin.template:
@@ -58,8 +77,14 @@
     upgrade: dist
     update_cache: true
 
+- name: Check if a reboot is required
+  ansible.builtin.stat:
+    path: /var/run/reboot-required
+  register: reboot_required
+
 - name: Wait for server to restart
   become: true
+  when: reboot_required.stat.exists
   ansible.builtin.reboot:
     reboot_timeout: "{{ DELAY_VAL }}"
   ignore_errors: true
