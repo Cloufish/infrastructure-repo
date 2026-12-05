@@ -1,0 +1,41 @@
+global_defs {
+    router_id {{ inventory_hostname }}
+    enable_script_security
+    script_user root
+}
+
+vrrp_script chk_haproxy {
+    script "/usr/bin/pgrep -x haproxy"
+    interval 2
+    fall 2
+    rise 2
+}
+
+vrrp_instance VI_K8S_API {
+    state BACKUP
+    interface {{ ansible_default_ipv4.interface }}
+    virtual_router_id {{ keepalived_router_id }}
+    # First host in haproxy_k8s holds the VIP while it is healthy
+    priority {{ 150 - groups['haproxy_k8s'].index(inventory_hostname) * 10 }}
+    advert_int 1
+
+    authentication {
+        auth_type PASS
+        auth_pass {{ keepalived_auth_pass }}
+    }
+
+    unicast_src_ip {{ ansible_default_ipv4.address }}
+    unicast_peer {
+{% for host in groups['haproxy_k8s'] if host != inventory_hostname %}
+        {{ host }}
+{% endfor %}
+    }
+
+    virtual_ipaddress {
+        {{ keepalived_vip }}/{{ keepalived_vip_prefix }}
+    }
+
+    track_script {
+        chk_haproxy
+    }
+}

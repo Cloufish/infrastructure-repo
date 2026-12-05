@@ -1,0 +1,93 @@
+---
+- hosts: k8s
+  tags: host-defaults
+  tasks:
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yml"
+  - ansible.builtin.import_role:
+      name: host-defaults
+
+- hosts: k8s
+  tags: containerd
+  tasks:
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yml"
+  - ansible.builtin.import_role:
+      name: containerd
+
+- hosts: k8s
+  tags: k8s
+  tasks:
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yml"
+  - ansible.builtin.import_role:
+      name: k8s
+
+- hosts: haproxy_k8s
+  tags: haproxy-k8s
+  tasks:
+    - include_vars: "{{ playbook_dir }}/config.yml"
+    - include_vars: "{{ playbook_dir }}/secrets.yml"
+    - import_role:
+        name: haproxy-k8s
+
+
+- hosts: k8s_control_planes
+  tags: k8s-control-planes
+  tasks:
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yml"
+  - ansible.builtin.import_role:
+      name: k8s-control-planes
+
+- hosts: k8s_worker_nodes
+  tags: k8s-worker-nodes
+  tasks:
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yml"
+  - ansible.builtin.import_role:
+      name: k8s-worker-nodes
+
+- hosts: k8s_control_planes
+  tags: flannel
+  tasks:
+    - include_vars: "{{ playbook_dir }}/config.yml"
+    - include_vars: "{{ playbook_dir }}/secrets.yml"
+    - import_role:
+        name: flannel
+
+- hosts: k8s
+  tags: helm
+  tasks:
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yml"
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/secrets.yml"
+  - ansible.builtin.import_role:
+      name: helm
+
+- hosts: k8s_control_planes
+  tags: metallb
+  tasks:
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yml"
+  - ansible.builtin.import_role:
+      name: metallb
+
+- hosts: k8s
+  tags: fstab
+  tasks:
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yml"
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/secrets.yml"
+  - ansible.builtin.import_role:
+      name: fstab
+
+
+- hosts: k8s_control_planes
+  tags: sops
+  tasks:
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/config.yml"
+  - ansible.builtin.include_vars: "{{ playbook_dir }}/secrets.yml"
+  - ansible.builtin.import_role:
+      name: sops
+
+- hosts: k8s_control_planes
+  tags: fluxcd
+  tasks:
+    - include_vars: "{{ playbook_dir }}/config.yml"
+    - include_vars: "{{ playbook_dir }}/secrets.yml"
+    - import_role:
+        name: fluxcd
+

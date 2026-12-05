@@ -29,7 +29,7 @@ defaults
         errorfile 504 /etc/haproxy/errors/504.http
 
 frontend kube-apiserver
-        bind {{groups['haproxy_k8s'][0]}}:6443 # BIND to any address so it is accessible via VIP
+        bind *:6443 # BIND to any address so it is accessible via VIP
         mode tcp
         option tcplog
         default_backend kube-apiserver
@@ -44,7 +44,7 @@ backend kube-apiserver
 
 
 listen stats
-        bind {{groups['haproxy_k8s'][0]}}:8443
+        bind *:8443
         stats enable                    # enable statistics reports  
         stats hide-version              # Hide the version of HAProxy
         stats refresh 30s               # HAProxy refresh time

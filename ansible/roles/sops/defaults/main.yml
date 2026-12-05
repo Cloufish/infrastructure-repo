@@ -1,0 +1,13 @@
+---
+sops_version: "3.13.3"
+sops_checksum: "sha256:e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b"
+
+# Public key from .sops.yaml in Cloufish/k8s-home-ops; the private key must match it.
+sops_age_recipient: age1xlgjxfxyshfagpcg25awdket4tp2xpy5m6xfewegllqqdq9utgtqgt2afg
+sops_age_key_file: "/home/{{ ansible_user }}/.config/sops/age/keys.txt"
+
+# Flux Kustomizations reference this Secret in decryption.secretRef
+sops_flux_namespace: flux-system
+sops_flux_secret_name: sops-age
+
+# sops_age_key: set in secrets.yaml (full contents of keys.txt, AGE-SECRET-KEY-1...)

@@ -1,4 +1,15 @@
 ---
+- name: Check keepalived settings
+  ansible.builtin.assert:
+    that:
+      - keepalived_auth_pass is defined
+      - keepalived_auth_pass | length <= 8
+      - keepalived_vip not in groups['haproxy_k8s']
+      - keepalived_vip != ansible_default_ipv4.address
+    fail_msg: >-
+      Set keepalived_auth_pass (max 8 chars), and make sure no haproxy_k8s host
+      uses {{ keepalived_vip }} as its own IP - keepalived needs it free for the VIP.
+
 - name: Install HAProxy
   become: true
   become_method: sudo
@@ -55,3 +66,27 @@
     enabled: true
     state: restarted
 
+
+- name: Install keepalived
+  become: true
+  ansible.builtin.apt:
+    pkg:
+      - keepalived
+    state: present
+    update_cache: true
+
+- name: Create keepalived config file
+  become: true
+  ansible.builtin.template:
+    src: keepalived.j2
+    dest: /etc/keepalived/keepalived.conf
+    mode: "0600"
+    validate: keepalived --config-test -f %s
+  notify: Restart keepalived
+
+- name: Enable keepalived service
+  become: true
+  ansible.builtin.systemd:
+    name: keepalived
+    enabled: true
+    state: started

@@ -1,0 +1,8 @@
+---
+# Virtual IP shared by the haproxy_k8s hosts. It is the kubeadm --control-plane-endpoint,
+# so it must not be any host's own address.
+keepalived_vip: 192.168.1.160
+keepalived_vip_prefix: 24
+# VRRP router ID (1-255), must be unique on the LAN.
+keepalived_router_id: 51
+# keepalived_auth_pass: set in secrets.yaml (max 8 characters)

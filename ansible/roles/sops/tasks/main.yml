@@ -1,0 +1,68 @@
+---
+- name: Check sops_age_key is set
+  ansible.builtin.assert:
+    that:
+      - sops_age_key is defined
+      - sops_age_key is search('AGE-SECRET-KEY-1')
+    fail_msg: Set sops_age_key in secrets.yaml to the contents of your age keys.txt
+  no_log: true
+
+- name: Install age
+  become: true
+  ansible.builtin.apt:
+    pkg:
+      - age
+    state: present
+    update_cache: true
+
+- name: Install sops {{ sops_version }}
+  become: true
+  ansible.builtin.get_url:
+    url: "https://github.com/getsops/sops/releases/download/v{{ sops_version }}/sops-v{{ sops_version }}.linux.amd64"
+    dest: /usr/local/bin/sops
+    checksum: "{{ sops_checksum }}"
+    mode: "0755"
+
+- name: Verify "{{ sops_age_key_file | dirname }}" directory exists
+  ansible.builtin.file:
+    path: "{{ sops_age_key_file | dirname }}"
+    state: directory
+    mode: "0700"
+
+- name: Copy age private key
+  ansible.builtin.copy:
+    content: "{{ sops_age_key | trim }}\n"
+    dest: "{{ sops_age_key_file }}"
+    mode: "0600"
+  no_log: true
+
+- name: Read age public key
+  ansible.builtin.command: age-keygen -y {{ sops_age_key_file }}
+  register: sops_age_public_key
+  changed_when: false
+
+- name: Check age key matches .sops.yaml recipient
+  ansible.builtin.assert:
+    that:
+      - sops_age_public_key.stdout | trim == sops_age_recipient
+    fail_msg: >-
+      The age key in secrets.yaml has public key {{ sops_age_public_key.stdout | trim }},
+      but .sops.yaml encrypts for {{ sops_age_recipient }}. Flux would not be able to decrypt.
+
+- name: Create {{ sops_flux_namespace }} namespace
+  ansible.builtin.shell: |
+    kubectl create namespace {{ sops_flux_namespace }} --dry-run=client -o yaml | kubectl apply -f -
+  register: sops_namespace
+  changed_when: "'unchanged' not in sops_namespace.stdout"
+  run_once: true
+
+- name: Create {{ sops_flux_secret_name }} secret for Flux
+  ansible.builtin.shell: |
+    kubectl create secret generic {{ sops_flux_secret_name }} \
+      --namespace {{ sops_flux_namespace }} \
+      --from-file=age.agekey={{ sops_age_key_file }} \
+      --dry-run=client -o yaml | kubectl apply -f -
+  register: sops_secret
+  changed_when: "'unchanged' not in sops_secret.stdout"
+  run_once: true
+  no_log: true
