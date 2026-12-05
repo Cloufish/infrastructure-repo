@@ -64,6 +64,13 @@
     src: resolv.conf
     dest: /etc/resolv.conf
 
+- name: Upgrade ca-certificates
+  become: true
+  ansible.builtin.apt:
+    name: ca-certificates
+    state: latest
+    update_cache: alse
+
 - name: Wait for any possibly running unattended upgrade to finish
   when: autoupdate.stat.exists
   become: true

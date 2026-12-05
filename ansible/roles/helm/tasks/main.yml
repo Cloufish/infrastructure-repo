@@ -19,21 +19,30 @@
     state: directory
     mode: '0755'
   become: true 
-
-- name: Download and dearmor Helm GPG key
-  ansible.builtin.shell: |
-    curl https://baltocdn.com/helm/signing.asc | gpg --dearmor -o /etc/apt/keyrings/helm.gpg
-  args:
-    creates: /etc/apt/keyrings/helm.gpg
+  
+- name: Download Helm GPG key
   become: true
+  ansible.builtin.get_url:
+    url: https://packages.buildkite.com/helm-linux/helm-debian/gpgkey
+    dest: /etc/apt/keyrings/helm.asc
+    mode: "0644"
+
+- name: Remove old baltocdn Helm repository and key
+  become: true
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /etc/apt/sources.list.d/helm-stable.list
+    - /etc/apt/keyrings/helm.gpg
 
 - name: Add Helm APT repository
-  ansible.builtin.copy:
-    dest: /etc/apt/sources.list.d/helm-stable.list
-    content: |
-      deb [signed-by=/etc/apt/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main
-    mode: '0644'
   become: true
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/etc/apt/keyrings/helm.asc] https://packages.buildkite.com/helm-linux/helm-debian/any/ any main"
+    filename: helm
+    state: present
+    update_cache: true
 
 - name: Update APT cache after adding Helm repo
   ansible.builtin.apt:
