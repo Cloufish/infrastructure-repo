@@ -2,10 +2,15 @@
 # Disk sizes are rounded up to whole GB.
 locals {
   linux_vms = {
-    "haproxy-k8s" = {
+    "haproxy-k8s-1" = {
       vm_id     = 105, node = "pve2", cores = 2, cpu_type = "x86-64-v2-AES", memory = 2048
       datastore = "local", disk_size = 36
-      ipv4      = "192.168.1.160/24", ipv6_dhcp = true, mac = "BC:24:11:A5:4C:E3", up_delay = 10
+      ipv4      = "192.168.1.158/24", ipv6_dhcp = true, mac = "BC:24:11:A5:4C:E3", up_delay = 10
+    }
+    "haproxy-k8s-2" = {
+      vm_id     = 110, node = "pve5", cores = 2, cpu_type = "x86-64-v2-AES", memory = 2048
+      datastore = "local-lvm", disk_size = 36
+      ipv4      = "192.168.1.159/24", ipv6_dhcp = true, mac = null, up_delay = 10
     }
     "k8s-control-plane-1" = {
       vm_id     = 100, node = "pve4", cores = 2, cpu_type = "x86-64-v2-AES", memory = 4096
