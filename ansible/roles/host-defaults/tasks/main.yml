@@ -69,7 +69,7 @@
   ansible.builtin.apt:
     name: ca-certificates
     state: latest
-    update_cache: alse
+    update_cache: false
 
 - name: Wait for any possibly running unattended upgrade to finish
   when: autoupdate.stat.exists
