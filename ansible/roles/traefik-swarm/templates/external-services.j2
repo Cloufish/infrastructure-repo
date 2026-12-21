@@ -47,3 +47,22 @@ http:
         middlewares:
         - default-whitelist
         - default-headers
+
+# Kubernetes apps through the Swarm host: TLS for *.k8s.cloufish.xyz is passed through untouched to ingress-nginx
+# (MetalLB 192.168.1.240), which keeps serving its own wildcard certificate and the oauth2-proxy login.
+# This lets Cloudflare WARP route a single private address (192.168.1.140) for both Swarm and Kubernetes apps.
+# Plain HTTP needs no rule: the web entrypoint already redirects everything to https.
+tcp:
+  routers:
+    k8s-ingress:
+      entryPoints:
+        - websecure
+      rule: 'HostSNIRegexp(`^.+\.{{ app_k8s_domain_name | replace(".", "\.") }}$`)'
+      tls:
+        passthrough: true
+      service: k8s-ingress
+  services:
+    k8s-ingress:
+      loadBalancer:
+        servers:
+          - address: "192.168.1.240:443"
