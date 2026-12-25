@@ -10,7 +10,7 @@
     line: '#\1'
     backrefs: yes
 
-- name: Copy /etc/hosts template 
+- name: Copy /etc/hosts template
   ansible.builtin.template:
     src: hosts.j2
     dest: /etc/hosts
@@ -22,17 +22,17 @@
     modprobe overlay
     modprobe br_netfilter
 
-- name: Set system configuration for Kubernetes Networking 
+- name: Set system configuration for Kubernetes Networking
   become: true
-  template: 
-    src: 99-kubernetes-cri.conf 
+  template:
+    src: 99-kubernetes-cri.conf
     dest: /etc/sysctl.d/99-kubernetes-cri.conf
 
-- name: Set system configuration for Kubernetes Networking 
+- name: Set system configuration for Kubernetes Networking
   become: true
-  template: 
+  template:
     src: k8s.conf
-    dest: /etc/modules-load.d/k8s.conf 
+    dest: /etc/modules-load.d/k8s.conf
 
 - name: Apply new settings
   become: true
@@ -47,14 +47,14 @@
       - ca-certificates
       - apt-transport-https
       - curl
-      - yq # For parsing yaml files 
+      - yq # For parsing yaml files
       - gnupg-agent # For apt-key add
       - software-properties-common # For add-apt-repository "deb ..."
       - python3-pip
       - apache2-utils
       - net-tools
     state: present
-    update_cache: true 
+    update_cache: true
 
 
 - name: Ensure /etc/apt/keyrings directory exists
@@ -63,17 +63,17 @@
     state: directory
     mode: '0755'
 
-- name: Download the Kubernetes signing key 
+- name: Download the Kubernetes signing key
   ansible.builtin.get_url:
     url: https://pkgs.k8s.io/core:/stable:/v{{ k8s_version }}/deb/Release.key
     dest: /tmp/kubernetes-release.key
     mode: '0644'
-  become: true  
+  become: true
 
-- name: Remove previous /etc/apt/keyrings/kubernetes-apt-keyring.gpg 
-  ansible.builtin.file: 
+- name: Remove previous /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+  ansible.builtin.file:
     path: /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-    state: absent 
+    state: absent
   become: true
 
 - name: Add the Kubernetes signing key  # TODO: FIX PAUSING THE SCRIPT
@@ -94,7 +94,7 @@
     update_cache: yes
   become: true
 
-- name: Upgrade packages with apt 
+- name: Upgrade packages with apt
   ansible.builtin.apt:
     upgrade: dist
     update_cache: yes
@@ -132,7 +132,7 @@
     state: present
   become: no
 
-- name: Add alias for kubectl 
+- name: Add alias for kubectl
   ansible.builtin.lineinfile:
     path: "{{ ansible_env.HOME }}/.bashrc"
     line: "alias k=kubectl"
@@ -140,7 +140,7 @@
     state: present
   become: no
 
-- name: Add alias for kubectl 
+- name: Add alias for kubectl
   ansible.builtin.lineinfile:
     path: "{{ ansible_env.HOME }}/.bashrc"
     line: "alias kn=kubectl config set-context --current --namespace="
@@ -185,4 +185,3 @@
         "storage-driver": "overlay2"
       }
   become: true
-

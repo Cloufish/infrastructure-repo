@@ -1,5 +1,5 @@
 ---
-# Swap needs to be disabled for the kubelet to work properly 
+# Swap needs to be disabled for the kubelet to work properly
 # This role ensures that through various ways.
 
 - name: Remove swap entry from /etc/fstab
@@ -12,11 +12,11 @@
 
 - name: Disable swap through CLI (swapoff)
   become: true
-  shell: "swapoff --all" 
+  shell: "swapoff --all"
 
 - name: Disable swap through CLI, (/etc/sysctl.conf)
   become: true
-  lineinfile: 
+  lineinfile:
     path: /etc/sysctl.conf
-    insertafter: EOF 
+    insertafter: EOF
     line: vm.swapiness = 0

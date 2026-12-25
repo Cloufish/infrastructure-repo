@@ -1,6 +1,5 @@
 ---
 
-
 - name: Reset Kubernetes cluster
   shell: kubeadm reset --force
   ignore_errors: true
@@ -67,15 +66,13 @@
 #   when: "not kubeadm_check.stdout or 'Ready' not in kubeadm_check.stdout" and inventory_hostname == groups['k8s_control_planes'][0]
 #   run_once: true
 #   register: kubeadm_init
-#   ignore_errors: true 
+#   ignore_errors: true
 
 # - name: Join other control planes to the cluster
 #   command: "{{ lookup('file', '/home/{{ ansible_user }}/kubeadm_join') }}"
 #   become: true
 #   when: "not kubeadm_check.stdout or 'Ready' not in kubeadm_check.stdout"
 #   ignore_errors: true
-
-
 
 - name: Initializing Kubernetes cluster
   shell: >
@@ -89,7 +86,7 @@
   file:
     path: "/home/{{ansible_user}}/.kube/"
     state: directory
-    mode: 0755
+    mode: "0755"
   become: false
   when: inventory_hostname == groups['k8s_control_planes'][0]
 
@@ -109,7 +106,7 @@
     module: copy
     content: "{{ kubeadm_init.stdout }}"
     dest: "{{ token_file }}"
-  when: 
+  when:
     - kubeadm_init is defined
     - "'stdout' in kubeadm_init"
 
@@ -163,7 +160,6 @@
     certificate_key: "{{ cert_key_output.stdout_lines[-1] }}"
   when: inventory_hostname == groups['k8s_control_planes'][0]
 
-
 - name: Ensure the /tmp/join-control-nodes.sh file is empty before writing
   file:
     path: /tmp/join-control-nodes.sh
@@ -174,11 +170,10 @@
     content: "{{ join_command.stdout }} --certificate-key {{ certificate_key }} --control-plane"
     dest: /tmp/join-control-nodes.sh
 
-
-# - name: Join other control node clusters 
+# - name: Join other control node clusters
 #   command: > # We use command because shell: cannot process big commands
-#     "{{ join_command.stdout }} 
-#     --control-plane 
+#     "{{ join_command.stdout }}
+#     --control-plane
 #     --certificate-key {{ certificate_key }}"
 #   when: inventory_hostname != groups['k8s_control_planes'][0]
 #   register: join_result
@@ -199,7 +194,7 @@
   file:
     path: "/home/{{ansible_user}}/.kube/"
     state: directory
-    mode: 0755
+    mode: "0755"
   become: false
   when: inventory_hostname != groups['k8s_control_planes'][0]
 

@@ -7,7 +7,7 @@
   when: inventory_hostname == groups['k8s_control_planes'][0]
 
 - name: Apply Flannel Manifest
-  kubernetes.core.k8s: 
+  kubernetes.core.k8s:
     state: present
     src: /tmp/kube-flannel.yml
   when: inventory_hostname == groups['k8s_control_planes'][0]

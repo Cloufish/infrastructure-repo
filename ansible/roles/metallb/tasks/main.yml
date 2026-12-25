@@ -1,5 +1,5 @@
 ---
-- name: Enable strict ARP mode 
+- name: Enable strict ARP mode
   shell: >
     kubectl get configmap kube-proxy -n kube-system -o yaml | \
     sed -e "s/strictARP: false/strictARP: true/" | \
@@ -21,10 +21,10 @@
 - name: Ensure /home/{{ ansible_user }}/manifests/ directory exists
   ansible.builtin.file:
     path: "/home/{{ ansible_user }}/manifests/{{ metallb_app_name }}"
-    state: directory 
+    state: directory
 
 - name: Copy values.yml file
-  template: 
+  template:
     src: values.j2
     dest: "/home/{{ ansible_user }}/manifests/{{ metallb_app_name }}/values.yml"
     mode: "0755"
@@ -45,7 +45,7 @@
     dest: "/home/{{ ansible_user }}/manifests/{{ metallb_app_name }}/metallb-ip-pool.yml"
 
 - name: Apply MetalLB IP Pool Config
-  kubernetes.core.k8s: 
+  kubernetes.core.k8s:
     state: present
     src: "/home/{{ ansible_user }}/manifests/{{ metallb_app_name }}/metallb-ip-pool.yml"
   run_once: true
@@ -56,8 +56,7 @@
     dest: "/home/{{ ansible_user }}/manifests/{{ metallb_app_name }}/metallb-l2-advertisement.yml"
 
 - name: Apply MetalLB L2 Advertisement Config
-  kubernetes.core.k8s: 
+  kubernetes.core.k8s:
     state: present
     src: "/home/{{ ansible_user }}/manifests/{{ metallb_app_name }}/metallb-l2-advertisement.yml"
   run_once: true
-  

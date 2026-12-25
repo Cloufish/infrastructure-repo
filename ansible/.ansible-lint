@@ -1,0 +1,13 @@
+---
+# Run from the ansible/ directory: ansible-lint
+exclude_paths:
+  - secrets.yaml # Vault-encrypted
+  - group_vars/group1.yaml
+  - group_vars/group2.yaml
+  - host_vars/
+
+kinds:
+  - vars: "config.yaml"
+  - playbook: "*_deploy.yaml"
+
+# Existing findings are listed in .ansible-lint-ignore; only new ones fail CI (see #5, #11, #14).

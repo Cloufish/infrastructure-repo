@@ -1,0 +1,24 @@
+---
+extends: default
+
+ignore: |
+  ansible/secrets.yaml
+  terraform/.terraform/
+
+rules:
+  line-length: disable
+  document-start: disable
+  comments:
+    min-spaces-from-content: 1
+  comments-indentation: disable
+  truthy:
+    allowed-values: ["true", "false", "yes", "no"]
+    check-keys: false
+  braces:
+    max-spaces-inside: 1
+  indentation:
+    spaces: consistent
+    indent-sequences: whatever
+  octal-values:
+    forbid-implicit-octal: true
+    forbid-explicit-octal: false

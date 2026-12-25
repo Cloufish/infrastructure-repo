@@ -1,10 +1,10 @@
 ---
 - hosts: proxmox
   become: true
-  vars_files: "{{ playbook_dir }}/proxmox-temp-conf.yml" 
+  vars_files: "{{ playbook_dir }}/proxmox-temp-conf.yml"
   vars_prompt:
     - name: password
-      prompt: "Terraform passowrd:" 
+      prompt: "Terraform passowrd:"
   tasks:
 
     - name: Create a new Role for Terraform
@@ -18,4 +18,3 @@
     - name: Add the TERRAFORM-PROV role to the terraform-prov user
       shell: |
         pveum user add terraform-prov@pve --password {{password}}
-      
