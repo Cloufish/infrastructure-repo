@@ -90,4 +90,3 @@
     - include_vars: "{{ playbook_dir }}/secrets.yaml"
     - import_role:
         name: fluxcd
-

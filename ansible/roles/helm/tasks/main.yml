@@ -1,8 +1,7 @@
-
 - name: Update APT package index
   ansible.builtin.apt:
     update_cache: yes
-  become: true 
+  become: true
 
 - name: Install prerequisites
   ansible.builtin.apt:
@@ -18,8 +17,8 @@
     path: /etc/apt/keyrings
     state: directory
     mode: '0755'
-  become: true 
-  
+  become: true
+
 - name: Download Helm GPG key
   become: true
   ansible.builtin.get_url:

@@ -1,0 +1,4 @@
+# Linters for .github/workflows/ci.yml (kept here so Renovate can update them)
+ansible==15.1.0
+ansible-lint==26.11.1
+yamllint==1.38.0

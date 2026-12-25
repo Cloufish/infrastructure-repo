@@ -2,7 +2,7 @@
 - name: Install fluxcd
   shell: curl -s https://fluxcd.io/install.sh | sudo bash
 
-- name: Preflight Checks for Flux 
+- name: Preflight Checks for Flux
   shell: flux check --pre
 
 - name: Add flux autocompletion to .profile
@@ -13,13 +13,13 @@
     insertafter: EOF
     create: yes
 
-- name: Bootstrap FluxCD 
-  shell: | 
+- name: Bootstrap FluxCD
+  shell: |
     echo "{{ FLUX_CD_PAT }}" | flux bootstrap github \
       --token-auth \
       --owner=Cloufish \
       --repository=k8s-home-ops \
       --branch=main \
       --path=kubernetes \
-      --personal 
+      --personal
   run_once: true

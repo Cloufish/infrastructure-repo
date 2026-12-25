@@ -50,11 +50,11 @@
     dest: /etc/haproxy/haproxy.cfg
     mode: "0755"
 
-- name: Enter LF on last line 
+- name: Enter LF on last line
   shell: echo "" >> /etc/haproxy/haproxy.cfg
   become: true
 
-- name: Validate the haproxy config 
+- name: Validate the haproxy config
   shell: haproxy -f /etc/haproxy/haproxy.cfg -c -V
   become: true
 

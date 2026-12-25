@@ -29,5 +29,5 @@
 - name: Check join result
   fail:
     msg: "Failed to join the Kubernetes cluster"
-  when: 
+  when:
     - join_result.rc != 0
